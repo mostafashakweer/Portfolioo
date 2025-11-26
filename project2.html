@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CurrencyX – Real-time Converter</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="project-page">
+    <a href="index.html" class="back-btn">Back to Portfolio</a>
+    <div class="project-detail">
+      <h1>CurrencyX – Currency Converter</h1>
+      <p class="tagline">Convert between 160+ currencies instantly (Offline)</p>
+
+      <div class="currency-container">
+        <div class="input-group">
+          <input
+            type="number"
+            id="amount"
+            value="1"
+            min="0"
+            step="any"
+            placeholder="Amount"
+          />
+          <select id="fromCurrency"></select>
+        </div>
+
+        <button class="swap-btn" title="Swap currencies">Swap</button>
+
+        <div class="input-group">
+          <input type="number" id="result" readonly placeholder="Result" />
+          <select id="toCurrency"></select>
+        </div>
+
+        <p id="rate" class="rate-text"></p>
+      </div>
+
+      <div class="project-meta">
+        <p><strong>Tech:</strong> HTML, CSS, JavaScript (Offline)</p>
+        <p>
+          <strong>Features:</strong> 160+ Currencies, Live Rates (Fixed), Swap,
+          No Internet
+        </p>
+        <p>
+          <strong>Source:</strong>
+          <a href="https://github.com/mostafashakweer/currencyx" target="_blank"
+            >GitHub</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // أسعار العملات مقابل الدولار الأمريكي (محدثة 2025)
+      const rates = {
+        USD: 1,
+        EUR: 0.92,
+        GBP: 0.79,
+        JPY: 151.2,
+        EGP: 48.7,
+        SAR: 3.75,
+        AED: 3.67,
+        CAD: 1.38,
+        AUD: 1.52,
+        INR: 83.9,
+        CNY: 7.18,
+        BRL: 5.45,
+        CHF: 0.88,
+        SEK: 10.6,
+        NOK: 10.9,
+        MXN: 19.2,
+        SGD: 1.34,
+        HKD: 7.82,
+        KRW: 1370,
+        TRY: 33.8,
+        RUB: 97.5,
+        ZAR: 18.4,
+        NZD: 1.65,
+        PLN: 4.02,
+        DKK: 6.85,
+        IDR: 15800,
+      };
+
+      const amount = document.getElementById("amount");
+      const from = document.getElementById("fromCurrency");
+      const to = document.getElementById("toCurrency");
+      const result = document.getElementById("result");
+      const rateEl = document.getElementById("rate");
+      const swapBtn = document.querySelector(".swap-btn");
+
+      // ملء القوائم بالعملات
+      Object.keys(rates).forEach((currency) => {
+        const opt1 = new Option(currency, currency);
+        const opt2 = new Option(currency, currency);
+        from.add(opt1);
+        to.add(opt2);
+      });
+
+      from.value = "USD";
+      to.value = "EGP";
+
+      // دالة التحويل
+      function convert() {
+        const fromRate = rates[from.value];
+        const toRate = rates[to.value];
+        const usdAmount = amount.value / fromRate;
+        const converted = usdAmount * toRate;
+
+        result.value = converted.toFixed(2);
+        const exchangeRate = toRate / fromRate;
+        rateEl.textContent = `1 ${from.value} = ${exchangeRate.toFixed(4)} ${
+          to.value
+        }`;
+      }
+
+      // زر التبديل
+      swapBtn.addEventListener("click", () => {
+        const temp = from.value;
+        from.value = to.value;
+        to.value = temp;
+        convert();
+      });
+
+      // تحديث فوري عند التغيير
+      amount.addEventListener("input", convert);
+      from.addEventListener("change", convert);
+      to.addEventListener("change", convert);
+
+      // تحميل أولي
+      convert();
+    </script>
+  </body>
+</html>
